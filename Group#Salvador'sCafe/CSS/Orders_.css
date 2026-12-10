@@ -1,0 +1,363 @@
+/* ==========================================================================
+   Salvador's Cafe - Receipt & Saved Orders Page Styles (CSS/Receipt_.css)
+   ========================================================================== */
+
+:root {
+    --bg-color: #fdfbf7;
+    --tan-top: #E6C8B0;
+    --tan-mid: #D8B090;
+    --tan-bottom: #C89974;
+    --cocoa-card: #7C472A;
+    --cocoa-deep: #5C321B;
+    --espresso-ink: #5A311B;
+    --cream-text: #F5E8DC;
+    --pill-cream: #EAD5C2;
+    --bg-espresso: #362113;
+    --bg-espresso-rich: #56341d;
+    --bg-tan-card: #d9be9e;
+    --text-dark: #24150b;
+    --text-muted: #5b4839;
+    --text-light: #ffffff;
+    --text-soft-tan: #e5cfb4;
+    --accent-caramel: #b97732;
+    --accent-caramel-hover: #9c6124;
+    --border-soft: rgba(54, 33, 19, 0.14);
+    --shadow-box: 0 12px 28px rgba(36, 21, 11, 0.14);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --radius-pill: 999px;
+}
+
+body.dark {
+    --tan-top: #26160E;
+    --tan-mid: #382115;
+    --tan-bottom: #1B0F09;
+    --cocoa-card: #4D2A18;
+    --cocoa-deep: #2B160B;
+    --espresso-ink: #F2D7BE;
+    --cream-text: #F7ECE1;
+    --pill-cream: #3B2215;
+    --bg-gradient: linear-gradient(180deg, #21160f 0%, #170f0a 55%, #100a06 100%);
+    --bg-cream: #1d140e;
+    --bg-surface: #281c14;
+    --bg-espresso: #120b07;
+    --bg-espresso-rich: #3a2314;
+    --bg-tan-card: #332115;
+    --text-dark: #f7efe4;
+    --text-muted: #cbbba8;
+    --text-light: #ffffff;
+    --text-soft-tan: #e7cfa8;
+    --border-soft: rgba(255, 255, 255, 0.12);
+    --shadow-box: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--bg-color);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.skip {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip:focus {
+    position: static;
+    display: inline-block;
+    margin: 0.5rem;
+    padding: 0.4rem 0.75rem;
+    background: var(--accent-dark);
+    color: #FFF8F0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: var(--espresso-ink);
+}
+/* Header & Navigation */
+header {
+    background-color: var(--bg-espresso);
+    color: var(--text-light);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+}
+
+.header {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0.75rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.brand img {
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-color);
+}
+
+#menu-btn {
+    display: none;
+    background-color: var(--bg-espresso-rich);
+    color: var(--text-light);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-sm);
+    padding: 0.45rem 0.75rem;
+    cursor: pointer;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1.25rem;
+}
+
+nav a {
+  color: var(--header-text);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--accent-color);
+}
+
+.header-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+}
+
+.cart {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: var(--accent-caramel);
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-pill);
+}
+
+.cart:hover {
+    background-color: var(--accent-caramel-hover);
+}
+
+#dark-btn {
+    background-color: var(--bg-espresso-rich);
+    color: var(--text-light);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Main Layout */
+main {
+    max-width: 850px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 0 1.5rem 3rem;
+    flex: 1;
+}
+
+h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.1rem, 4.4vw, 3.15rem);
+    line-height: 1.03;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: var(--espresso-ink);
+    border-bottom: 3px solid var(--accent-caramel);
+    padding-bottom: 0.35rem;
+}
+
+h2 {
+    margin: 1.5rem 0 1rem;
+    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    line-height: 1.15;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: var(--espresso-ink);
+}
+
+/* Receipt Ticket Card */
+section.receipt {
+    background-color: var(--text-light);
+    color: var(--espresso-ink);
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-box);
+    border: 2px dashed var(--espresso-ink);
+    margin-bottom: 1.25rem;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+section.receipt h2,
+section.receipt h3 {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--pill-cream);
+    margin-bottom: 0.75rem;
+}
+
+section.receipt hr {
+    border: none;
+    border-top: 1px dashed var(--border-soft);
+    margin: 1rem 0;
+}
+
+/* Print Button & Actions */
+main > p {
+    margin-bottom: 2.5rem;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--cocoa-card);
+    color: var(--cream-text);
+    border: 2px solid var(--espresso-ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 0.55rem 1.65rem;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+    background-color: var(--cocoa-deep);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Saved Orders History List */
+ul.orders {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+ul.orders li {
+    background-color: var(--cocoa-card);
+    color: var(--cream-text);
+    border: 2px solid var(--espresso-ink);
+    border-left: 6px solid var(--accent-caramel);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.5rem;
+    box-shadow: var(--shadow-box);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-weight: 700;
+}
+
+/* Footer */
+footer {
+    background-color: var(--cocoa-deep);
+    color: var(--cream-text);
+    border-top: 2px solid var(--espresso-ink);
+    padding: 1.4rem 1.5rem;
+    text-align: center;
+    font-size: 0.86rem;
+    margin-top: auto;
+}
+
+footer p {
+    max-width: 1240px;
+    margin: 0.25rem auto;
+}
+
+footer p + p {
+    opacity: 0.75;
+}
+
+/* Print Stylesheet for Clean Receipt Printing */
+@media print {
+    header,
+    footer,
+    #print,
+    h2,
+    ul.orders,
+    .skip {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+        color: #000;
+    }
+
+    section.receipt {
+        box-shadow: none;
+        border: 1px solid #000;
+        background: #fff;
+        color: #000;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #menu-btn {
+    display: inline-block;
+  }
+
+  nav {
+    width: 100%;
+  }
+  
+  nav ul {
+        display: none;
+        flex-direction: column;
+    }
+  nav ul.open {
+      display: flex;
+  }
+}
+/* ===== Mobile header (menu button) ===== */
+@media (max-width: 768px) {
+    .header { flex-wrap: wrap; justify-content: flex-start; gap: 0 0.75rem; padding: 0.75rem 1rem; }
+    #menu-btn { display: inline-block; }
+    .cart { margin-left: auto; }
+    .header nav { order: 10; width: 100%; }
+    .header nav ul#menuList { display: none; flex-direction: column; align-items: flex-start; gap: 0.75rem; margin: 0; padding: 0.75rem 0 0.25rem; }
+    .header nav ul#menuList.open { display: flex; }
+}

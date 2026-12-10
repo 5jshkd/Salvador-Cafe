@@ -1,0 +1,38 @@
+/* Shared colors (taken from the Home page). Edit here to recolor every page. */
+:root { --bg1:#E6C8B0; --bg2:#D8B090; --bg3:#C89974; --panel:#F3E3D3; --ink:#3F2212; --line:#5A311B; --cocoa:#7C472A; --cream:#F5E8DC; }
+body.dark { --bg1:#26160E; --bg2:#382115; --bg3:#1B0F09; --panel:#432718; --ink:#F7E6D5; --line:#C9A586; --cocoa:#8A5130; --cream:#FFF4EA; }
+
+body { display:flex; flex-direction:column; min-height:100vh; margin:0; background:linear-gradient(135deg,var(--bg1),var(--bg2) 55%,var(--bg3)) fixed; color:var(--ink); }
+body > main { flex:1 0 auto; width:100%; box-sizing:border-box; }
+body > header { background:#362113; }
+body.dark > header { background:#120B07; }
+body > footer { margin-top:auto; background:#5C321B; color:#F5E8DC; }
+body.dark > footer { background:#2B160B; }
+body > footer p { color:inherit; }
+
+main :is(h1,h2,h3,p,label,li,legend,summary,strong,td), #cart-total { color:var(--ink); }
+body main :is(section,.tools,aside#cart,details,.member,.tagline,.list > *), body.page-about main { background:var(--panel); border-color:var(--line); color:var(--ink); }
+body main :is(input,select,textarea) { background:var(--bg1); color:var(--ink); border:1px solid var(--line); }
+main ::placeholder { color:var(--ink); opacity:.65; }
+main :is(a:not(.btn)) { color:var(--ink); }
+body main .btn { background:var(--cocoa); color:var(--cream); border:2px solid var(--line); }
+body main .btn.alt { background:transparent; color:var(--ink); }
+
+/* Home keeps its original cocoa cards */
+body main :is(#featured, section:has(#featured), section:has(.steps), section.top) { background:none; }
+main :is(.hero-card, .hero-card *:not(a), .steps li, #bestSellers > *) { color:#F7ECE1; }
+
+/* Shop: product cards, size, quantity, Add to cart */
+body main .shop-layout > section { background:none; border:0; box-shadow:none; padding:0; }
+body main .list > * { display:flex; flex-direction:column; gap:.6rem; padding:1rem; border:2px solid var(--line); border-radius:22px; }
+.list h3, .list p { margin:0; text-align:center; }
+.options { display:grid; grid-template-columns:1fr 90px; gap:.6rem; margin-top:auto; }
+.options label { font-size:.8rem; font-weight:700; }
+.options :is(select,input) { width:100%; box-sizing:border-box; padding:.5rem; border-radius:10px; font:inherit; }
+.add-btn { border:0; border-radius:999px; padding:.75rem 1rem; font:inherit; font-weight:800; cursor:pointer; background:var(--cocoa); color:#FFF4EA; box-shadow:0 5px 12px rgba(0,0,0,.25); }
+.add-btn:hover { filter:brightness(1.15); }
+.add-btn:active { transform:translateY(2px); }
+#cart-items button { margin-left:.4rem; }
+@media print { body { background:#fff; } }
+main #sum-total { color:var(--ink); }
+body.page-about main :is(.tagline p, .tagline footer, .member p, .member h3) { color:var(--ink); opacity:1; }

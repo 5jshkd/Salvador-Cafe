@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Salvador's Cafe - Contact</title>
+    <link rel="stylesheet" href="CSS/contact_.css"></a>
+    <link rel="stylesheet" href="CSS/theme.css">
+</head>
+<body data-page="contact.html">
+    <a class="skip" href="#main">Skip to Content</a>
+    <header>
+    <div class="header">
+    <a class="brand" href="index.html">
+    <img src="Img/LOGO.jpg" alt="Salvador's Cafe" width="40" height="40">
+    </a>
+      
+        <button id="menu-btn">☰ Menu</button>
+        <nav>
+         <ul id="menuList">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Shop</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+            <li><a href="orders.html">Orders</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+         </ul>
+        </nav>
+        <a class="cart" href="products.html">🛒 <span id="cart-count">0</span></a> 
+        <button id="dark-btn">🌙</button>
+    </div>
+    </header>
+<main id="main">
+
+    <h1>Contact &amp; Feedback</h1>
+
+    <div class="two">
+
+      <section>
+        <h2>Send us a message</h2>
+        <form id="contact-form" action="contact.html" method="post" novalidate>
+
+          <div class="field">
+            <label for="cname">Name</label>
+            <input type="text" id="cname" name="cname" placeholder="Your name" required minlength="2" maxlength="60">
+            <span class="name" id="name" ></span>
+          </div>
+<br>
+          <div class="field">
+            <label for="cemail">Email</label>
+            <input type="email" id="cemail" name="cemail" placeholder="you@example.com" required maxlength="80">
+            <span class="email" id="email"></span>
+          </div>
+
+<br>
+        
+          <div class="field">
+            <label for="topic">Topic</label>
+            <select id="topic" name="topic">
+              <optgroup label="Orders">
+               
+<br>
+
+                <option>Order question</option>
+                <option>Change or cancel an order</option>
+                <option>Report an issue</option>
+                <option>Refund request</option>
+
+<br>
+
+              </optgroup>
+              <optgroup label="Shop">
+                <option>Feedback</option>
+                <option>Order request</option>
+              </optgroup>
+            </select>
+          </div>
+<br>
+          <div class="field">
+            <label for="msg">Message (at least 10 characters)</label>
+           <br>
+            <textarea id="msg" name="msg" rows="4" cols="40" required minlength="10" maxlength="500"></textarea>
+            <span class="message" id="message"></span>
+          </div>
+
+          <button type="submit" class="btn">Send</button>
+          <button type="reset" class="btn alt">Reset</button>
+          <p id="thanks" class="ok" hidden>Thank you! Your message was saved on this browser.</p>
+        </form>
+      </section>
+
+      <section>
+        
+        <h2>Shop information</h2>
+        <dl>
+          <dt>Address</dt>
+          <dd>Batasan, Quezon City</dd>
+          <dt>Opening hours</dt>
+          <dd>Every day, <time datetime="08:00">8:00 AM</time> to <time datetime="20:00">8:00 PM</time></dd>
+          <dt>Email</dt>
+          <dd><a href="mailto:salvador'scafe@example.com" target="_self">salvador'scafe@example.com</a></dd>
+          <dt>Facebook</dt>
+          <dd><a href="https://www.facebook.com/" target="_blank" rel="noopener">Our page (opens in a new tab)</a></dd>
+        </dl>
+
+      
+        <h2>Frequently asked</h2>
+
+        <details>
+          <summary>Where is the shop?</summary>
+          <p>Batasan, Quezon City.</p>
+        </details>
+
+        <details>
+          <summary>Are the orders real?</summary>
+          <p>No. This is a class project, so orders stay on your browser only.</p>
+        </details>
+
+        <details>
+          <summary>Opening hours?</summary>
+          <p>Monday to Sunday, 8:00 AM – 8:00 PM.</p>
+        </details>
+      </section>
+
+    </div>
+
+  </main>
+
+<footer>
+  <p>© 2026 Salvador's Cafe · BAIT 1C · WS101 Web System Project</p>
+  <p>Orders and records are saved in your browser only (localStorage). No server or database is used.</p>
+</footer>
+<script src="JS/main.js"></script>
+<script src="JS/contact.js"></script>
+</body>
+</html>

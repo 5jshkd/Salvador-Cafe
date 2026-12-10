@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salvador's Cafe - Receipt</title>
+    <link rel="stylesheet" href="CSS/Orders_.css">
+    <link rel="stylesheet" href="CSS/theme.css">
+</head>
+<body data-page="about.html">
+    <a class="skip" href="#main">Skip to Content</a>
+    
+<header>
+<div class="header">
+<a class="brand" href="index.html">
+<img src="Img/LOGO.jpg" alt="Salvador's Cafe" width="40" height="40">
+</a>  
+        <button id="menu-btn">☰ Menu</button>
+        <nav>
+         <ul id="menuList">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Shop</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+            <li><a href="orders.html">Orders</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+         </ul>
+        </nav>
+        <a class="cart" href="products.html">🛒 <span id="cart-count">0</span></a> 
+        <button id="dark-btn">🌙</button>
+    </div>
+</header>
+
+<main id="main">
+<h1>Order Receipt</h1>
+<section id="receipt" class="receipt"></section>
+<p><button id="print" class="btn">Print receipt</button></p>
+<h2>Saved orders on this browser</h2>
+<ul id="orders"
+class="orders"></ul>
+</main>
+
+<footer>
+  <p>© 2026 Salvador's Cafe · BAIT 1C · WS101 Web System Project</p>
+  <p>Orders and records are saved in your browser only (localStorage). No server or database is used.</p>
+</footer>
+<script src="JS/main.js"></script>
+<script src="JS/receipt.js"></script>
+</body>
+</html>

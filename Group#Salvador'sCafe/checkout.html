@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salvador's Cafe - Order</title>
+    <link rel="stylesheet" href="CSS/Checkout_.css">
+    <link rel="stylesheet" href="CSS/theme.css">
+</head>
+<body data-page="about.html">
+    <a class="skip" href="#main">Skip to Content</a>
+<header>
+<div class="header">
+<a class="brand" href="index.html">
+<img src="Img/LOGO.jpg" alt="Salvador's Cafe" width="40" height="40">
+</a>     
+        <button id="menu-btn">☰ Menu</button>
+        <nav>
+         <ul id="menuList">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Shop</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+            <li><a href="orders.html">Orders</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+         </ul>
+        </nav>
+        <a class="cart" href="products.html">🛒 <span
+            id="cart-count">0</span></a> 
+        <button id="dark-btn">🌙</button>
+    </div>
+</header>
+
+<main id="main">
+
+<h1>Checkout</h1>
+<div class="two">
+  <section><h2>Order summary</h2><ul
+    id="summary"></ul><p>Total: <strong
+        id="sum-total">₱0.00</strong>
+</p><p><a href="products.html">← Edit cart</a></p></section>
+
+<section>
+<h2>Your details</h2>
+<form id="order-form">
+    <div class="field"><label
+        for="name">Full name</label>
+        <input id="name"
+        name="name"
+        type="text"
+        placeholder="Juan Dela Cruz"
+        required minlength="2" maxlength="60"
+        class="fName"
+        id="fullN"></span></div>
+<br>
+
+    <div class="field">
+        <label for="email">Email</label>
+        <input id="email"
+        name="email" type="email"
+        placeholder="juan@example.com"><span
+        class="mail" id="e-mail"></span></div>
+    <div class="field">
+<br>
+        <label for="phone">Mobile number</label>
+        <input id="phone"
+        name="phone"
+        type="tel"     
+        placeholder="09123456789"
+        required minlength="11" maxlength="11"
+        class=contact
+        id="contact-num"></span></div>
+<br>
+
+    <div class="field"><label
+        for="address">Address</label>
+        <input 
+        id="address"
+        name="address"
+        type="text"
+        placeholder="Batasan, Quezon City"
+        required minlength="5" maxlength="60"
+        class="bahay"
+        id= "haws"></span></div>
+<br>
+    <div class="field"><label
+        for="mode">Order type</label required>
+        <select
+        id="choices"
+        name="choices" required>
+            <option>Pickup</option>
+            <option>Delivery</option></select>
+            <span class="deliv"
+            id="delivery-po"></span></div>
+<br>
+    <button class="btn"
+    type="submit">Place order</button>
+  </form></section>
+</div>
+</main>
+
+<footer>
+  <p>© 2026 Salvador's Cafe · BAIT 1C · WS101 Web System Project</p>
+  <p>Orders and records are saved in your browser only (localStorage). No server or database is used.</p>
+</footer>
+<script src="JS/main.js"></script>
+<script src="JS/order.js"></script>
+</body>
+</html>

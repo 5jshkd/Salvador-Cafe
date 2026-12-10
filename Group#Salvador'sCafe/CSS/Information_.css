@@ -1,0 +1,298 @@
+:root {
+    --bg: #E89B5B;
+    --card: #FFF8F0;
+    --card-soft: #FDEBD7;
+    --text: #1C140F;
+    --muted: #5A3821;
+    --accent: #9C4E1C;
+    --accent-dark: #6E330E;
+    --border: rgba(110, 51, 14, 0.2);
+    --bg-espresso: #362113;
+   --bg-espresso-rich: #56341d;
+   --bg-tan-card: #d9be9e;
+   --text-dark: #24150b;
+   --text-muted: #5b4839;
+   --text-light: #ffffff;
+   --text-soft-tan: #e5cfb4;
+   --accent-caramel: #b97732;
+   --accent-caramel-hover: #9c6124;
+   --border-soft: rgba(54, 33, 19, 0.14);
+   --shadow-box: 0 12px 28px rgba(36, 21, 11, 0.14);
+   --radius-sm: 8px;
+   --radius-md: 14px;
+   --radius-lg: 22px;
+   --radius-pill: 999px;
+   --bg-color: #fdfbf7;
+  --text-color: #2c221e;
+  --header-bg: #4a3525;
+  --header-text: #fff;
+  --card-bg: #ffffff;
+  --accent-color: #c88a4b;
+  --accent-hover: #a67039;
+  --border-color: #e3d7cd;
+  --input-bg: #fff;
+  --footer-bg: #36261b;
+  --footer-text: #dcd6d0;
+}
+
+body.dark {
+    --tan-top: #26160E;
+    --tan-mid: #382115;
+    --tan-bottom: #1B0F09;
+    --cocoa-card: #4D2A18;
+    --cocoa-deep: #2B160B;
+    --espresso-ink: #F2D7BE;
+    --cream-text: #F7ECE1;
+    --pill-cream: #3B2215;
+    --bg-gradient: linear-gradient(180deg, #21160f 0%, #170f0a 55%, #100a06 100%);
+    --bg-cream: #1d140e;
+    --bg-surface: #281c14;
+    --bg-espresso: #120b07;
+    --bg-espresso-rich: #3a2314;
+    --bg-tan-card: #332115;
+    --text-dark: #f7efe4;
+    --text-muted: #cbbba8;
+    --text-light: #ffffff;
+    --text-soft-tan: #e7cfa8;
+    --border-soft: rgba(255, 255, 255, 0.12);
+    --shadow-box: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--bg-color);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.skip {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip:focus {
+    position: static;
+    display: inline-block;
+    margin: 0.5rem;
+    padding: 0.4rem 0.75rem;
+    background: var(--accent-dark);
+    color: #FFF8F0;
+}
+
+header {
+    background-color: var(--bg-espresso);
+    color: var(--text-light);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+}
+
+.header {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0.75rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.brand img {
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-color);
+}
+
+#menu-btn {
+    display: none;
+    background-color: var(--bg-espresso-rich);
+    color: var(--text-light);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-sm);
+    padding: 0.45rem 0.75rem;
+    cursor: pointer;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1.25rem;
+}
+
+nav a {
+  color: var(--header-text);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--accent-color);
+}
+
+.header-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+}
+
+.cart {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: var(--accent-caramel);
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-pill);
+}
+
+.cart:hover {
+    background-color: var(--accent-caramel-hover);
+}
+
+#dark-btn {
+    background-color: var(--bg-espresso-rich);
+    color: var(--text-light);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+
+main {
+    max-width: 1050px;
+    margin: 1.5rem auto;
+    padding: 1.5rem;
+    background: var(--card);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+}
+
+h1 {
+    margin: 0 0 0.4rem;
+    color:  var(--espresso-ink);
+}
+
+main > p {
+    margin: 0 0 1.25rem;
+    color: var(--espresso-ink);
+}
+
+.tagline {
+    margin: 0 0 1.75rem;
+    padding: 0.9rem 1.2rem;
+    background: var(--card-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+}
+
+.tagline p {
+    margin: 0 0 0.25rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+}
+
+.tagline footer {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.members {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 1.25rem;
+}
+
+.member {
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.member img {
+    width: 100%;
+    max-width: 170px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 0.65rem;
+}
+
+.member h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+}
+
+.member p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+
+body > footer {
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    border-top: 2px solid var(--espresso-ink);
+    padding: 1.4rem 1.5rem;
+    text-align: center;
+    font-size: 0.86rem;
+}
+
+footer p {
+    max-width: 1240px;
+    margin: 0.25rem auto;
+}
+
+
+@media (max-width: 768px) {
+    #menu-btn {
+        display: inline-block;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+    }
+
+    nav ul.open {
+        display: flex;
+    }
+
+    main {
+        margin: 1rem;
+        padding: 1rem;
+    }
+}
+
+/* ===== Mobile header (menu button) ===== */
+@media (max-width: 768px) {
+    .header { flex-wrap: wrap; justify-content: flex-start; gap: 0 0.75rem; padding: 0.75rem 1rem; }
+    #menu-btn { display: inline-block; }
+    .cart { margin-left: auto; }
+    .header nav { order: 10; width: 100%; }
+    .header nav ul#menuList { display: none; flex-direction: column; align-items: flex-start; gap: 0.75rem; margin: 0; padding: 0.75rem 0 0.25rem; }
+    .header nav ul#menuList.open { display: flex; }
+}

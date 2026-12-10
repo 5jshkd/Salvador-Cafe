@@ -1,0 +1,464 @@
+
+:root {
+    --tan-top: #E6C8B0;
+    --tan-mid: #D8B090;
+    --tan-bottom: #C89974;
+    --cocoa-card: #7C472A;
+    --cocoa-deep: #5C321B;
+    --espresso-ink: #5A311B;
+    --cream-text: #F5E8DC;
+    --pill-cream: #EAD5C2;
+    --bg-espresso: #362113;
+    --bg-espresso-rich: #56341d;
+    --bg-tan-card: #d9be9e;
+    --text-dark: #24150b;
+    --text-muted: #5b4839;
+    --text-light: #ffffff;
+    --text-soft-tan: #e5cfb4;
+    --accent-caramel: #b97732;
+    --accent-caramel-hover: #9c6124;
+    --border-soft: rgba(54, 33, 19, 0.14);
+    --shadow-box: 0 12px 28px rgba(36, 21, 11, 0.14);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --radius-pill: 999px;
+}
+
+body.dark {
+    --tan-top: #26160E;
+    --tan-mid: #382115;
+    --tan-bottom: #1B0F09;
+    --cocoa-card: #4D2A18;
+    --cocoa-deep: #2B160B;
+    --espresso-ink: #F2D7BE;
+    --cream-text: #F7ECE1;
+    --pill-cream: #3B2215;
+    --bg-gradient: linear-gradient(180deg, #21160f 0%, #170f0a 55%, #100a06 100%);
+    --bg-cream: #1d140e;
+    --bg-surface: #281c14;
+    --bg-espresso: #120b07;
+    --bg-espresso-rich: #3a2314;
+    --bg-tan-card: #332115;
+    --text-dark: #f7efe4;
+    --text-muted: #cbbba8;
+    --text-light: #ffffff;
+    --text-soft-tan: #e7cfa8;
+    --border-soft: rgba(255, 255, 255, 0.12);
+    --shadow-box: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+    background: linear-gradient(135deg, var(--tan-top) 0%, var(--tan-mid) 55%, var(--tan-bottom) 100%);
+    color: var(--espresso-ink);
+    min-height: 100vh;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: var(--espresso-ink);
+}
+
+.skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background-color: var(--cocoa-card);
+    color: var(--cream-text);
+    padding: 0.6rem 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    z-index: 1000;
+}
+
+.skip:focus {
+    left: 0;
+}
+
+header {
+    background-color: var(--bg-espresso);
+    color: var(--text-light);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+}
+
+.header {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0.75rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.brand img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent-caramel);
+}
+
+.search-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background-color: var(--pill-cream);
+    color: var(--text-dark);
+    border-radius: var(--radius-pill);
+    padding: 0.35rem 0.9rem;
+}
+
+.search-pill input[type="search"] {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-dark);
+    font-size: 0.88rem;
+    width: 135px;
+}
+
+#menu-btn {
+    display: none;
+    background-color: var(--bg-espresso-rich);
+    color: var(--text-light);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-sm);
+    padding: 0.45rem 0.75rem;
+    cursor: pointer;
+}
+
+nav ul#menuList {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+nav ul#menuList a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 0.2rem 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+nav ul#menuList a:hover {
+    color: var(--text-soft-tan);
+    border-bottom-color: var(--accent-caramel);
+}
+
+.header-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+}
+
+.cart {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: var(--accent-caramel);
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-pill);
+}
+
+.cart:hover {
+    background-color: var(--accent-caramel-hover);
+}
+
+#dark-btn {
+    background-color: var(--bg-espresso-rich);
+    color: var(--text-light);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+
+main {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 3rem;
+}
+
+section {
+    margin-bottom: 2.5rem;
+}
+
+h1 {
+    margin: 0 0 0.85rem;
+    font-size: clamp(2.1rem, 4.4vw, 3.15rem);
+    line-height: 1.03;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: var(--espresso-ink);
+}
+
+h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    line-height: 1.15;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: var(--espresso-ink);
+}
+
+.top {
+    display: grid;
+    grid-template-columns: 1.2fr 0.95fr 0.85fr;
+    align-items: center;
+    gap: 1.75rem;
+    padding: 1.5rem 0 1rem;
+}
+
+.top-copy h1 {
+    max-width: 13ch;
+}
+
+.top-copy p {
+    max-width: 40ch;
+    margin: 0 0 1.4rem;
+    color: var(--espresso-ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.hero-center {
+    display: flex;
+    justify-content: center;
+}
+
+.hero-center img {
+    width: 270px;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 28px;
+    border: 2px solid var(--espresso-ink);
+    box-shadow: 0 16px 32px rgba(90, 49, 27, 0.25);
+}
+
+.hero-card {
+    background-color: var(--cocoa-card);
+    color: var(--cream-text);
+    border: 2px solid var(--espresso-ink);
+    border-radius: 28px;
+    padding: 1.5rem 1.35rem;
+    box-shadow: 0 14px 28px rgba(90, 49, 27, 0.24);
+}
+
+.hero-card h3 {
+    margin: 0 0 0.75rem;
+    text-align: center;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.hero-card .label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.45rem;
+    opacity: 0.9;
+}
+
+.hero-card ul {
+    margin: 0 0 1.25rem;
+    padding-left: 1.1rem;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.hero-card .buy-pill {
+    display: block;
+    text-align: center;
+    background-color: var(--pill-cream);
+    color: var(--cocoa-deep);
+    text-decoration: none;
+    font-weight: 800;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+}
+
+.hero-card .buy-pill:hover {
+    background-color: var(--cream-text);
+}
+
+.hero-footer-bar {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.5rem;
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+.hero-dots {
+    letter-spacing: 0.35em;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--cocoa-card);
+    color: var(--cream-text);
+    border: 2px solid var(--espresso-ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 0.55rem 1.65rem;
+    border-radius: 999px;
+}
+
+.btn:hover {
+    background-color: var(--cocoa-deep);
+}
+
+#featured.grid {
+    width: 100%;
+}
+
+#bestSellers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+}
+
+#bestSellers li,
+#bestSellers il {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--cocoa-card);
+    color: var(--cream-text);
+    border: 2px solid var(--espresso-ink);
+    border-radius: 26px;
+    overflow: hidden;
+    padding-bottom: 1.1rem;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(90, 49, 27, 0.22);
+}
+
+#bestSellers img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    margin-bottom: 0.85rem;
+    border-bottom: 2px solid var(--espresso-ink);
+}
+
+.steps {
+    margin: 0;
+    background-color: var(--cocoa-card);
+    color: var(--cream-text);
+    border: 2px solid var(--espresso-ink);
+    border-radius: 26px;
+    padding: 1.5rem 1.75rem 1.5rem 2.75rem;
+    display: grid;
+    gap: 0.7rem;
+    box-shadow: 0 10px 24px rgba(90, 49, 27, 0.22);
+}
+
+.steps a {
+    color: var(--pill-cream);
+    font-weight: 700;
+}
+
+.steps li::marker {
+    color: var(--pill-cream);
+    font-weight: 800;
+}
+
+.note {
+    background-color: var(--pill-cream);
+    color: var(--espresso-ink);
+    border: 1.5px solid var(--espresso-ink);
+    border-radius: 16px;
+    padding: 0.85rem 1.15rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+footer {
+    background-color: var(--cocoa-deep);
+    color: var(--cream-text);
+    border-top: 2px solid var(--espresso-ink);
+    padding: 1.4rem 1.5rem;
+    text-align: center;
+    font-size: 0.86rem;
+}
+
+footer p {
+    max-width: 1240px;
+    margin: 0.25rem auto;
+}
+ 
+
+/* ===== Mobile header (menu button) ===== */
+@media (max-width: 768px) {
+    .header { flex-wrap: wrap; justify-content: flex-start; gap: 0 0.75rem; padding: 0.75rem 1rem; }
+    #menu-btn { display: inline-block; }
+    .cart { margin-left: auto; }
+    .header nav { order: 10; width: 100%; }
+    .header nav ul#menuList { display: none; flex-direction: column; align-items: flex-start; gap: 0.75rem; margin: 0; padding: 0.75rem 0 0.25rem; }
+    .header nav ul#menuList.open { display: flex; }
+    .search-pill { flex: 1 1 90px; min-width: 0; }
+    .search-pill input[type="search"] { width: 100%; min-width: 0; }
+    .top { grid-template-columns: 1fr; }
+}
